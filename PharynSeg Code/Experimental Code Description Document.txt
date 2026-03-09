@@ -1,0 +1,38 @@
+
+# Experimental Code Description Document
+
+## 1. Code Storage Location
+All core source codes supporting the experimental results in this study have been archived at the following permanently accessible address for peer validation and reuse:
+- GitHub Public Repository: https://github.com/[your-username]/medical-segmentation-analysis (Permanently public, Version: v1.0)
+
+## 2. Core Code Content
+The repository contains complete implementation codes for key experimental procedures in this study, as follows:
+(1) Medical Image Frame Quality Filtering Module (frame_filter.py): Implements blurred frame removal based on Laplacian gradient variance (threshold = 100), and completes automated low-quality frame filtering combined with grayscale histogram analysis (frames with average grayscale < 50 are defined as overly dark frames, and frames with average grayscale > 200 plus highlight pixel ratio > 10% are defined as overexposed frames);
+(2) Experimental Result Visualization Module:
+   - radar_plot.py: Implements radar plot generation for DSC (Dice Similarity Coefficient) metrics of 12 segmentation models on 5 anatomical structures (Epiglottis, Piriform Sinus, Larynx, Vocal Cord (Open), Vocal Cord (Closed));
+   - box_plot.py: Implements box plot + scatter plot generation for DSC distribution across different model series (U-Net Series, Multi-scale Series, Transformer Series);
+(3) Dependency Environment Configuration File (requirements.txt): Specifies the exact versions of all dependent packages (Python 3.8.10, opencv-python==4.8.1.78, etc.) to ensure experimental reproducibility.
+
+## 3. Key Experimental Parameter Description
+The core parameters adopted in this study are consistent with those reported in the manuscript, as follows:
+- Image quality filtering thresholds: Blur judgment (Laplacian variance < 100), dark frame judgment (average grayscale < 50), overexposure judgment (average grayscale > 200 and highlight pixel ratio > 10%);
+- Visualization parameters: Resolution of 300 DPI, color scheme (U-Net Series: #FFF8CA; Multi-scale Series: #D9CDE5; Transformer Series: #5C99C5).
+
+## 4. Third-Party Code Reference Description
+All 12 segmentation models used in this study are based on the following official/authoritative open-source implementations, and the relevant links are fully annotated in the README.md of the repository:
+Model           GitHub Repository (Official/Authoritative)                              License       
+U-Net           https://github.com/milesial/Pytorch-UNet                                 MIT License   
+UNet++          https://github.com/MrGiovanni/UNetPlusPlus                               MIT License   
+SegNet          https://github.com/alexgkendall/SegNet-Tutorial                          BSD License   
+UNeXt           https://github.com/jeya-maria-jose/UNeXt                                 Apache-2.0    
+DCSAUNet        https://github.com/Yangyeeee/DCSA-UNet                                   MIT License   
+nnUNetv2        https://github.com/MIC-DKFZ/nnUNet                                       Apache-2.0    
+FPN             https://github.com/jwyang/fpn.pytorch                                    MIT License   
+DeeplabV3+      https://github.com/open-mmlab/mmsegmentation                             Apache-2.0    
+BiSeNetV2       https://github.com/CoinCheung/BiSeNet                                    MIT License   
+TransUNet       https://github.com/Beckschen/TransUNet                                   MIT License   
+MobileUViT      https://github.com/NVlabs/MobileViT                                      Apache-2.0    
+Swin-UNETR      https://github.com/Project-MONAI/MONAI                                   Apache-2.0    
+
+## 5. Transparency Statement
+To ensure the clarity of core logic, non-core modified content (including: minor adjustments to visualization styles, local data path configuration, temporary debugging code) is not included in the repository. Such modifications do not affect the core experimental results and reproducibility. All experimental data must be prepared in the format specified in the repository's documentation (Excel Sheet3, including model names and DSC values of each anatomical structure) to reproduce the quantitative results and visualization charts in the manuscript.
